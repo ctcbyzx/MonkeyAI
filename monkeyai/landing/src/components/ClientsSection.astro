@@ -8,10 +8,11 @@ import { ClientPlatforms } from './ClientPlatformButton';
 import SectionTitle from './SectionTitle.astro';
 import '../styles/clients.css';
 
+const iosDownload = isEnglish ? downloads.ios.replace('/cn/app/', '/us/app/') : downloads.ios;
 const clients = [
   { deviceLabel: 'Web', label: isEnglish ? 'Web portal' : 'Web', icon: 'internet', description: t("浏览器中打开"), href: demoServerURL, hoverLabel: isEnglish ? 'Sign in / downloads' : t("打开") },
   { deviceLabel: 'Android', label: 'Android', icon: 'android', description: t("下载客户端"), href: downloads.android },
-  { deviceLabel: 'iOS', label: 'iOS', icon: 'apple-01', description: t("下载客户端"), href: downloads.ios },
+  { deviceLabel: 'iOS', label: 'iOS', icon: 'apple-01', description: t("下载客户端"), href: iosDownload },
   { deviceLabel: 'Windows', label: 'Windows', icon: 'windows-new', description: t("x64 下载"), href: downloads.windows },
   { deviceLabel: "Win7 兼容版", label: t("Win7 兼容版"), icon: 'windows-new', description: t("x64 下载"), href: downloads.windows7 },
   { deviceLabel: 'macOS ARM', label: 'macOS ARM', icon: 'apple-01', description: t("Apple Silicon 下载"), href: downloads.macos_arm64 },
