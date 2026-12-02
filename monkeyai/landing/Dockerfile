@@ -2,7 +2,7 @@ FROM chaitin-registry.cn-hangzhou.cr.aliyuncs.com/basic/node:26.13.1-alpine AS b
 
 WORKDIR /app
 
-ARG SITE_URL=https://jiying.chat
+ARG SITE_URL=https://work.baizhi.cloud
 ARG PUBLIC_BASE_PATH=/
 ARG PUBLIC_GA_ID=
 ENV SITE_URL=${SITE_URL}

@@ -42,6 +42,8 @@ test('Simplified Chinese keeps docs and WeChat; English uses a labeled Discord p
   const english = communityCopy(() => assert.fail('Unexpected WeChat translation'), true);
   assert.equal(english.buttonLabel, 'Join our Discord');
   assert.equal(english.title, 'Discord');
+  assert.equal(english.inviteUrl, 'https://discord.gg/uxtzhxczH');
+  assert.equal(chinese.inviteUrl, undefined);
   assert.match(english.alt, /non-scannable/i);
   assert.match(english.hint, /preview/i);
 });

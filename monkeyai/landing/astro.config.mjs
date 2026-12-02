@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import icon from 'astro-icon';
 import { defineConfig } from 'astro/config';
 
-const site = process.env.SITE_URL;
+const site = process.env.SITE_URL || 'https://work.baizhi.cloud';
 const base = process.env.PUBLIC_BASE_PATH ?? '/';
 
 export default defineConfig({
