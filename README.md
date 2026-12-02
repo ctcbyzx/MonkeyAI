@@ -1,159 +1,197 @@
 <p align="center">
-  <img src="./monkeyai/landing/public/monkeyai-logo.png" alt="百智办公 MonkeyAI" width="112" />
+  <img src="./monkeyai/landing/public/monkeyai-logo.png" alt="MonkeyAI logo" width="112" />
 </p>
 
-# 百智办公 · MonkeyAI
+# MonkeyAI
 
-**团队 AI 办公工作台，企业级开源 AI 办公管理平台。**
+[简体中文](./README.zh-CN.md)
 
-百智办公是一款面向团队的开源 AI 办公工作台。用自然语言提出需求，让 AI 完成办公、编程与设计任务，直接交付工作成果。支持团队资源共享、统一管控与私有化部署。
+**An open-source AI workspace for teams, with enterprise-grade administration.**
 
-[官网](https://work.baizhi.cloud/) · [产品文档](https://work.docs.baizhi.cloud/) · [独立部署](#独立部署) · [客户端下载](#客户端下载) · [微信交流群](#社区与支持)
+Describe what you need in your own words. AI completes your office, coding, and design tasks and delivers finished work. Share resources across your team, manage access and usage centrally, and deploy MonkeyAI on your own infrastructure.
+
+[Official website](https://work.baizhi.cloud/en/) · [Download the client](#download-the-client) · [Try the demo](#try-the-demo) · [Self-host MonkeyAI](#self-host-monkeyai) · [Community](#community-and-support)
 
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](./LICENSE)
 
-## 办公、编程、设计，让 AI 直接交付工作成果
+## What MonkeyAI can deliver in office work, coding, and design
 
-一个工作台覆盖多种工作模式。提供相关资料，说明目标和交付要求，让 AI 执行任务、整理结果。
+You can do all three in one workspace. Give MonkeyAI the relevant materials, explain your goal, and say what you want it to deliver. It carries out the task and organizes the results.
 
-### 办公：把日常琐事，交给 AI 完成
+### Office work: hand off everyday tasks to AI
 
-制作 PPT、编写文档、处理表格、整理文件。从零散的资料出发，整理出一份清晰的工作成果。
+Build slide decks, write documents, work with spreadsheets, and organize files. Turn scattered materials into a clear, finished deliverable.
 
-> 例如：把这些资料整理成汇报 PPT，并汇总表格中的关键数据。
+> Use these materials to prepare a briefing in PowerPoint and summarize the key figures from the spreadsheet.
 
-<img src="./monkeyai/landing/src/assets/scene-office.webp" alt="办公场景插画：AI 对话连接表格处理与 PPT 编辑" width="720" />
+<img src="./monkeyai/landing/src/assets/scene-office.webp" alt="AI chat alongside a spreadsheet and a presentation editor" width="720" />
 
-### 编程：把开发需求，变成可用的代码
+### Coding: turn requirements into working code
 
-从架构设计到编写代码、修复问题，让 AI 参与开发任务，把精力留给更重要的技术判断。
+Let AI help design the architecture, write code, and fix issues so you can focus on the engineering decisions that matter most.
 
-> 例如：根据这份需求实现功能，补充测试，并修复运行中发现的问题。
+> Implement the feature described in this spec, add tests, and fix any issues you find when you run the code.
 
-<img src="./monkeyai/landing/src/assets/scene-coding.webp" alt="编程场景插画：AI 对话连接代码编辑器与命令行终端" width="720" />
+<img src="./monkeyai/landing/src/assets/scene-coding.webp" alt="AI chat alongside a code editor and a terminal" width="720" />
 
-### 设计：把脑海创意，变成眼前的作品
+### Design: bring your ideas to life
 
-从海报、平面设计到交互设计与短剧制作，围绕你的想法展开创作，让表达不止于文字。
+Create posters and graphics, design interactions, or produce microdramas. Take your ideas beyond words.
 
-> 例如：围绕活动主题制作海报，并给出配套的页面设计。
+> Use the event theme to design a poster and a matching page.
 
-<img src="./monkeyai/landing/src/assets/scene-design.webp" alt="设计场景插画：AI 对话连接图像设计与视频创作" width="720" />
+<img src="./monkeyai/landing/src/assets/scene-design.webp" alt="AI chat alongside graphic design and video creation tools" width="720" />
 
-## 企业级管理，让团队协作有章可循
+## Enterprise-grade controls that keep teamwork on track
 
-通过企业管理面板，统一管理团队的 AI 资源、访问权限与使用情况。
+Use the web admin console to manage shared AI resources, access, and usage in one place.
 
-| 能力 | 团队可以做什么 |
+| Capability | What your team can do |
 | --- | --- |
-| 团队资源共享 | 在团队内共享大模型、知识库、技能、专家、MCP 连接器和规则，让成员复用已有资源。 |
-| 资源使用与计费 | 掌握资源使用情况，对资源使用进行计费管理。 |
-| 权限控制与使用审计 | 控制资源访问权限，记录并审计资源使用情况。 |
-| 团队使用统计 | 查看团队资源使用情况与统计数据，为资源配置提供依据。 |
+| Resource sharing | Share AI models, knowledge bases, skills, experts, MCP connectors, and rules so team members can reuse them. |
+| Usage and billing | Track resource usage and manage billing. |
+| Access control and auditing | Control who can access each resource. Record and audit how it’s used. |
+| Team usage reporting | Use team-wide usage data to decide where to allocate resources. |
 
-团队可以接入自己的模型服务，通过 MCP 连接器连接业务工具，再结合知识库、技能、专家和规则，适配自己的工作流程。
+You can use your team’s own model services in MonkeyAI and connect business tools through MCP. Tailor your workflows with knowledge bases, skills, experts, and rules.
 
-## 独立部署
+## Self-host MonkeyAI
 
-一个命令，搭建属于自己团队的百智办公服务器：
+**Before you install.** Use a Linux server with an x64 or ARM64 processor. A lightweight deployment can start with **1 CPU core and 1 GB of RAM**. We recommend at least **15 GB of free disk space** for installation. Plan capacity around your team’s size, storage needs, and workload.
+
+For an online installation, the server needs access to the release site and the container image registry. Connect to the server over SSH and run the following command as `root`.
 
 ```bash
 bash -c "$(curl -kfsSL https://release.monkeycode-ai.com/public/monkeyai-install.sh)"
 ```
 
-轻量配置：**1 核 CPU + 1 GB 内存**。实际配置可按团队规模、存储容量与任务负载调整。
+When prompted, enter the absolute path to an empty installation directory and the URL your team will use to access MonkeyAI. At the end of the installation, save the server URL, admin email address, and generated password shown in the terminal.
 
-- **数据由你管理**：将团队数据保存在自己的服务器上，自主安排访问权限、数据备份与保留策略。
-- **独立的运行环境**：在自己的基础设施中运行，按团队的节奏安排升级和维护，掌握服务配置与运行状态。
-- **按业务自由扩展**：基于开源代码定制工作空间，选择适合的模型与工具，连接已有业务系统。
+**For the team administrator**
 
-安装与配置请参阅[产品部署文档](https://work.docs.baizhi.cloud/)。从源码使用 Docker Compose 启动、配置代理与证书、备份和升级，请参阅[仓库部署与运维说明](./monkeyai/README.md)。
+1. **Add a member.** Open the server URL in a browser and sign in to the admin console with the credentials from the installer. Go to **System → Members / Groups** and select **Add member**.
+2. **Give the member access to a model.** Under **Resources → Models**, grant the member or their group access to a team model. If you need to add a model first, open **Connect a team model** in the [models and tools FAQ](#can-my-team-connect-its-own-ai-models-and-business-tools).
 
-## 在线体验
+**For the team member**
 
-### 体验客户端
+[Download the client](#download-the-client) and enter the server URL your administrator gave you. Sign in with your own account, choose a model in a conversation, and describe your task. For example, give MonkeyAI this week’s sales data and ask for a summary table.
 
-1. 下载对应平台的[客户端](#客户端下载)。
-2. 填写演示服务器地址：`https://demo.work.baizhi.cloud/`。
-3. 通过邮箱接收验证码登录。
+<details>
+<summary>Trouble getting started?</summary>
 
-### 体验管理后台
+- **The admin console won’t open.** Check the URL printed by the installer, including `http://` or `https://` and any port number it shows. Make sure your computer can reach the server at that address.
+- **A member can’t sign in.** Check the server address entered in the client and confirm that the member has an account on that server.
+- **A team model doesn’t appear in the client.** Ask the admin to check that the model is enabled and that you or your group have access.
 
-打开 [演示管理后台](https://admin.demo.work.baizhi.cloud/)，查看团队资源、权限、使用统计与计费管理等功能。
+</details>
 
-| 项目 | 内容 |
+**What you control when you self-host**
+
+- **Keep control of your data.** Store team data on your own server. Decide who can access it, how to back it up, and how long to keep it.
+- **Run on your own infrastructure.** Manage MonkeyAI’s configuration, monitor its status, and plan upgrades and maintenance around the way your team works.
+- **Adapt it to your business.** Customize the open-source workspace, choose models and tools that suit your team, and connect your existing business systems.
+
+For source deployments, see the [Docker Compose configuration](./monkeyai/docker-compose.yml).
+
+## Try the demo
+
+### Try the app as a team member
+
+1. [Download the client](#download-the-client) for your device, then install and open it.
+2. In the client, enter `https://demo.work.baizhi.cloud/` as the server address.
+3. Enter your email address and sign in with the verification code you receive.
+
+### Explore the web admin console
+
+Open the [English admin demo](https://admin.demo.work.baizhi.cloud/?lang=en-US) in your browser and sign in with the credentials below to explore team resources, permissions, usage, and billing. To try the member app, use the [demo server address for the client](#try-the-app-as-a-team-member).
+
+| Item | Value |
 | --- | --- |
-| 地址 | <https://admin.demo.work.baizhi.cloud/> |
-| 演示账号 | `admin@baizhi.cloud` |
-| 演示密码 | `work.baizhi.cloud` |
+| Address | <https://admin.demo.work.baizhi.cloud/?lang=en-US> |
+| Demo email | `admin@baizhi.cloud` |
+| Demo password | `work.baizhi.cloud` |
 
-## 客户端下载
+## Download the client
 
-电脑、手机或浏览器，都能连接同一个团队。办公室、出差途中或远程办公，沿用熟悉的设备接入工作空间。
+Stay connected to your team on the computer or phone you already use, whether you’re in the office, traveling, or working remotely.
 
-| 平台 | 入口 |
+| Platform | Official download |
 | --- | --- |
-| Web | [打开演示服务器](https://demo.work.baizhi.cloud/) |
-| Windows x64 | [下载安装包](https://release.monkeycode-ai.com/public/monkeyai/desktop/win/x64/MonkeyAI-latest-win-x64.exe) |
-| macOS Apple Silicon | [下载安装包](https://release.monkeycode-ai.com/public/monkeyai/desktop/mac/arm64/MonkeyAI-latest-mac-arm64.dmg) |
-| macOS Intel | [下载安装包](https://release.monkeycode-ai.com/public/monkeyai/desktop/mac/x64/MonkeyAI-latest-mac-x64.dmg) |
-| Linux x64 | [下载 AppImage](https://release.monkeycode-ai.com/public/monkeyai/desktop/linux/x64/MonkeyAI-latest-linux-x86_64.AppImage) |
-| Android | 敬请期待 |
-| iOS | 敬请期待 |
-| Linux ARM64 | 敬请期待 |
-| 鸿蒙桌面 | 敬请期待 |
+| Windows x64 | [Installer](https://release.monkeycode-ai.com/public/monkeyai/desktop/win/x64/MonkeyAI-latest-win-x64.exe) · [Windows 7 compatibility build](https://release.monkeycode-ai.com/public/monkeyai/desktop/win7/x64/MonkeyAI-latest-win7-x64.exe) |
+| Mac with Apple silicon | [ARM64 disk image](https://release.monkeycode-ai.com/public/monkeyai/desktop/mac/arm64/MonkeyAI-latest-mac-arm64.dmg) |
+| Intel-based Mac | [x64 disk image](https://release.monkeycode-ai.com/public/monkeyai/desktop/mac/x64/MonkeyAI-latest-mac-x64.dmg) |
+| Linux x64 | [AppImage](https://release.monkeycode-ai.com/public/monkeyai/desktop/linux/x64/MonkeyAI-latest-linux-x86_64.AppImage) · [Debian/Ubuntu package (.deb)](https://release.monkeycode-ai.com/public/monkeyai/desktop/linux/x64/MonkeyAI-latest-linux-amd64.deb) |
+| Android | [APK](https://release.monkeycode-ai.com/public/monkeyai/mobile/apk/MonkeyAI-latest.apk) |
+| iOS | [U.S. App Store](https://apps.apple.com/us/app/%E7%99%BE%E6%99%BA%E5%8A%9E%E5%85%AC%E5%B9%B3%E5%8F%B0/id6829699295) |
+| Linux ARM64 | [AppImage](https://release.monkeycode-ai.com/public/monkeyai/desktop/linux/arm64/MonkeyAI-latest-linux-arm64.AppImage) · [Debian/Ubuntu package (.deb)](https://release.monkeycode-ai.com/public/monkeyai/desktop/linux/arm64/MonkeyAI-latest-linux-arm64.deb) |
+| HarmonyOS desktop | Coming soon |
 
-最新的平台版本与下载地址可在[官网客户端下载区域](https://work.baizhi.cloud/#clients)查看。
+For the latest downloads, visit the [Downloads section on the MonkeyAI website](https://work.baizhi.cloud/en/#clients).
 
-## 版本与服务
+## Plans and support
 
-从免费版开始了解，按团队规模、管理与服务需求选择方案。
+Start with the free plan. Choose the option that fits your team size and gives you the admin features and support you need.
 
-| 方案对比 | 免费版 | 付费版 |
+| Feature | Free | Paid |
 | --- | --- | --- |
-| 价格 | ¥0 | [咨询购买](https://baizhi.cloud/consult) |
-| 团队席位 | 最多 10 个席位 | 席位方案请咨询 |
-| 云电脑 | 不提供 | 支持 |
-| 技术支持 | 不提供 | 提供 |
-| 内置内容 | 基础内容 | 更丰富的内置内容 |
+| Price | $0 | [Contact sales](https://baizhi.cloud/consult?lang=en-US&product=monkeyai) |
+| Team seats | Up to 10 | [Contact sales about seats](https://baizhi.cloud/consult?lang=en-US&product=monkeyai) |
+| Cloud desktops | Not included | Available |
+| Technical support | Not included | Included |
+| Built-in content | Basic | Expanded |
 
-## 常见问题
+## FAQ
 
-### 不会编程，也能使用吗？
+### Do I need to know how to code?
 
-可以。日常办公和创作任务可以直接用自然语言描述，例如“把这些资料整理成汇报 PPT”或“分析这份表格”。提供文件、说明目标与交付要求即可。
+No. For everyday office or creative tasks, share any relevant files and describe your goal and the result you need in your own words. For example, ask MonkeyAI to turn your materials into a presentation or analyze a spreadsheet.
 
-### 可以接入自己的模型和业务工具吗？
+### Can my team connect its own AI models and business tools?
 
-可以。团队可以配置模型服务，通过 MCP 连接器接入工具，并结合知识库、技能、专家和规则适配工作流程。配置方法见[产品文档](https://work.docs.baizhi.cloud/)。
+Yes. Configure your team’s model services and connect business tools through MCP. Use knowledge bases, skills, experts, and rules to tailor workflows to your team.
 
-### 私有化部署后，数据会发送到哪里？
+<details>
+<summary>Connect a team model</summary>
 
-团队数据保存在自有服务器。使用外部模型或工具时，相关内容仍会发送到所配置的服务；企业可以根据自己的要求选择服务、配置权限与数据访问范围。
+1. In the admin console, open **Resources → Models**. Under **System models**, select **Add model**.
+2. For a text model, choose **Large language model** and the protocol your provider uses. Enter the provider’s model ID in **Model name** and supply the base URL and API key as required. Set the context length and output limit to values the model supports.
+3. Choose which members or groups can use the model, then save it. Those members can now select it in a conversation.
 
-### 可以修改源码或做二次开发吗？
+</details>
 
-可以查看、修改和二次开发，使用、修改及分发须遵循本仓库的 [AGPL-3.0 许可证](./LICENSE)。
+<details>
+<summary>Connect a business tool with MCP</summary>
 
-## 社区与支持
+1. In the admin console, open **Resources → Connectors** and select **Add connector**. Enter the MCP server’s URL and a description.
+2. Choose how members will authenticate. If your team manages credentials centrally, set them up here.
+3. Test the connection to see the available tools. Select the tools to share, choose which members or groups can use them, and save the connector.
 
-加入微信交流群，交流使用与部署经验，获取 AI 资源包。
+If the connector requires individual credentials, each member signs in to the service or enters their credentials in the client. Members can then select the connector in a conversation and describe the task.
 
-<img src="./monkeyai/landing/public/wecom-community-qr.png" alt="百智办公微信交流群二维码" width="200" />
+</details>
 
-- [产品文档](https://work.docs.baizhi.cloud/)
-- [企业咨询与购买](https://baizhi.cloud/consult)
-- [提交问题或建议](https://github.com/chaitin/MonkeyCode/issues)
+### Where does my data go if I self-host?
 
-## 开发与仓库说明
+Team data is stored on your own server. When you use an external model or tool, relevant content is still sent to the service you configure. Choose providers and configure permissions and data access to suit your organization’s requirements.
 
-- [服务部署与运维](./monkeyai/README.md)
-- [后端开发说明](./monkeyai/backend/README.md)与 [API 文档](./monkeyai/backend/api/README.md)
-- [企业 Web 前端开发说明](./monkeyai/web/README.md)
-- [官网开发说明](./monkeyai/landing/README.md)与[官网源码](./monkeyai/landing/)
+### Can I modify or build on the source code?
 
-原 MonkeyCode 项目介绍保留在 [README.monkeycode.md](./README.monkeycode.md)，原中文介绍见 [readme.cn.md](./readme.cn.md)。
+Yes. You can inspect, modify, and build on the source code. Use, modification, and redistribution are subject to the repository’s [AGPL-3.0 license](./LICENSE).
+
+## Community and support
+
+- [Contact sales](https://baizhi.cloud/consult?lang=en-US&product=monkeyai)
+- [Report an issue or suggest an improvement](https://github.com/chaitin/MonkeyAI/issues)
+
+## Development and repository layout
+
+- [Docker Compose configuration for the server](./monkeyai/docker-compose.yml)
+- [Backend source code](./monkeyai/backend/), [Admin API specification](./monkeyai/backend/api/admin.yaml), and [Agent API specification](./monkeyai/backend/api/agent.yaml)
+- [Web admin console source code](./monkeyai/web/)
+- [Website source code](./monkeyai/landing/)
+
+For the original MonkeyCode project, read the overview in [English](./README.monkeycode.md) or [Chinese](./readme.cn.md).
 
 ## License
 
-本项目使用 [GNU Affero General Public License v3.0](./LICENSE) 开源。
+MonkeyAI is open source under the [GNU Affero General Public License v3.0](./LICENSE).
