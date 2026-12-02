@@ -2,6 +2,7 @@ import type { Locale } from './languages';
 
 const chineseDocs = 'https://work.docs.baizhi.cloud';
 const github = 'https://github.com/chaitin/MonkeyCode';
+const englishReadme = 'https://github.com/ctcbyzx/MonkeyAI/blob/docs/monkeyai-english-readme/README.md';
 const demoAdmin = 'https://admin.demo.work.baizhi.cloud/';
 const consult = 'https://baizhi.cloud/consult';
 
@@ -11,8 +12,8 @@ export function landingLinks(locale: Locale) {
   if (locale === 'en-US') {
     return {
       docs: null,
-      github,
-      gettingStarted: github,
+      github: englishReadme,
+      gettingStarted: englishReadme + '#self-host-monkeyai',
       demoAdmin: demoAdmin + '?lang=en-US',
       consult: consult + '?lang=en-US&product=monkeyai',
     };
@@ -21,11 +22,11 @@ export function landingLinks(locale: Locale) {
 }
 
 const englishFaqLinks = new Map([
-  ['team', github + '#enterprise-grade-controls-that-keep-teamwork-on-track'],
+  ['team', englishReadme + '#can-my-team-connect-its-own-ai-models-and-business-tools'],
   ['license', github + '/blob/main/LICENSE'],
   ['sales', landingLinks('en-US').consult],
-  ['deployment', github + '#self-host-monkeyai'],
-  ['downloads', github + '#download-the-client'],
+  ['deployment', englishReadme + '#self-host-monkeyai'],
+  ['downloads', englishReadme + '#download-the-client'],
 ]);
 
 export type FaqAnswerPart = string | { href: string; label: string };

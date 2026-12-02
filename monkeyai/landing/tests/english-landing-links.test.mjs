@@ -6,8 +6,8 @@ import { communityCopy, demoServerURL, faqAnswerParts, landingLinks } from '../s
 test('English routes onboarding and demos without exposing generic Chinese docs', () => {
   const links = landingLinks('en-US');
   assert.equal(links.docs, null);
-  assert.equal(links.github, 'https://github.com/chaitin/MonkeyCode');
-  assert.equal(links.gettingStarted, links.github);
+  assert.equal(links.github, 'https://github.com/ctcbyzx/MonkeyAI/blob/docs/monkeyai-english-readme/README.md');
+  assert.equal(links.gettingStarted, links.github + '#self-host-monkeyai');
   assert.equal(links.consult, 'https://baizhi.cloud/consult?lang=en-US&product=monkeyai');
   assert.equal(links.demoAdmin, 'https://admin.demo.work.baizhi.cloud/?lang=en-US');
   assert.equal(demoServerURL, 'https://demo.work.baizhi.cloud/');
@@ -19,8 +19,8 @@ test('English FAQ link labels lead to the resources named in each answer', async
   const answers = Object.values(catalog).flatMap(answer => faqAnswerParts(answer, 'en-US'));
   const destinations = answers.filter(part => typeof part !== 'string').map(({ label, href }) => [label, href]);
   assert.deepEqual(Object.fromEntries(destinations), {
-    'Get started on GitHub': links.github + '#enterprise-grade-controls-that-keep-teamwork-on-track',
-    'license on GitHub': links.github + '/blob/main/LICENSE',
+    'Get started on GitHub': links.github + '#can-my-team-connect-its-own-ai-models-and-business-tools',
+    'license on GitHub': 'https://github.com/chaitin/MonkeyCode/blob/main/LICENSE',
     'Contact sales': links.consult,
     'Self-host MonkeyAI': links.github + '#self-host-monkeyai',
     'Download the client': links.github + '#download-the-client',
@@ -31,6 +31,7 @@ test('English FAQ link labels lead to the resources named in each answer', async
 
 test('Simplified Chinese keeps docs and WeChat; English uses a labeled Discord preview', () => {
   const links = landingLinks('zh-CN');
+  assert.equal(links.github, 'https://github.com/chaitin/monkeycode');
   assert.equal(links.docs, 'https://work.docs.baizhi.cloud');
   assert.equal(links.gettingStarted, links.docs);
   assert.equal(links.demoAdmin, 'https://admin.demo.work.baizhi.cloud/');
