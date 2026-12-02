@@ -52,9 +52,10 @@ export function communityCopy(t: (source: string) => string, isEnglish: boolean)
     return {
       buttonLabel: 'Join our Discord',
       title: 'Discord',
+      inviteUrl: 'https://discord.gg/uxtzhxczH',
       image: 'discord-qr-preview.svg',
       alt: 'Non-scannable Discord invite preview',
-      hint: 'Discord invite QR preview. The live invite is not available yet.',
+      hint: 'Discord QR code preview.',
     };
   }
   const title = t('微信交流群');

@@ -3,11 +3,11 @@ name: jiying-homepage
 services:
   homepage:
     container_name: jiying-homepage
-    image: ${HOMEPAGE_IMAGE:-ghcr.1ms.run/chaitin/magicchat/homepage}:${IMAGE_TAG:-latest}
+    image: ${HOMEPAGE_IMAGE:?Set HOMEPAGE_IMAGE to the MonkeyAI website image repository}:${IMAGE_TAG:-latest}
     pull_policy: always
     restart: unless-stopped
     environment:
-      SITE_ADDRESS: ${SITE_ADDRESS:-jiying.chat}
+      SITE_ADDRESS: ${SITE_ADDRESS:-work.baizhi.cloud}
     ports:
       - "80:80"
       - "443:443"

@@ -2,9 +2,9 @@ import type { communityCopy } from "@/i18n/landing-content"
 import { useEffect, useId, useRef, useState, type PointerEvent } from "react"
 import { MessageCircle } from "lucide-react"
 import { Popover } from "radix-ui"
-import { Button } from "@/components/ui/button"
+import { Button, ButtonLink } from "@/components/ui/button"
 
-export function CommunityButton({ buttonLabel, title, image, alt, hint }: ReturnType<typeof communityCopy>) {
+export function CommunityButton({ buttonLabel, title, image, alt, hint, inviteUrl }: ReturnType<typeof communityCopy>) {
   const [open, setOpen] = useState(false)
   const trigger = useRef<HTMLButtonElement>(null)
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -37,12 +37,22 @@ export function CommunityButton({ buttonLabel, title, image, alt, hint }: Return
 
   return (
     <Popover.Root open={open} onOpenChange={updateOpen}>
-      <Popover.Trigger asChild>
-        <Button ref={trigger} variant="outline" size="lg" className="studio-community-trigger"
-          onPointerEnter={handlePointerEnter} onPointerLeave={handlePointerLeave}>
-          <MessageCircle aria-hidden="true" />{buttonLabel}
-        </Button>
-      </Popover.Trigger>
+      {inviteUrl ? (
+        <Popover.Anchor asChild>
+          <ButtonLink href={inviteUrl} target="_blank" rel="noopener noreferrer" variant="outline" size="lg" className="studio-community-trigger"
+            onPointerEnter={handlePointerEnter} onPointerLeave={handlePointerLeave}
+            onFocus={() => updateOpen(true)} onBlur={() => updateOpen(false)}>
+            <MessageCircle aria-hidden="true" />{buttonLabel}
+          </ButtonLink>
+        </Popover.Anchor>
+      ) : (
+        <Popover.Trigger asChild>
+          <Button ref={trigger} variant="outline" size="lg" className="studio-community-trigger"
+            onPointerEnter={handlePointerEnter} onPointerLeave={handlePointerLeave}>
+            <MessageCircle aria-hidden="true" />{buttonLabel}
+          </Button>
+        </Popover.Trigger>
+      )}
       <Popover.Portal>
         <Popover.Content className="studio-community-card" side="bottom" align="center" sideOffset={12} collisionPadding={16}
           aria-labelledby={`${id}-title`} aria-describedby={`${id}-hint`}

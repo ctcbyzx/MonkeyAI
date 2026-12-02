@@ -29,7 +29,7 @@ http://127.0.0.1:8080 {
 	}
 }
 
-{$SITE_ADDRESS:jiying.chat} {
+{$SITE_ADDRESS:work.baizhi.cloud} {
 	encode zstd gzip
 
 	log {
