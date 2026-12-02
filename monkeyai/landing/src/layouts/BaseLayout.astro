@@ -57,7 +57,7 @@ const hasValidGaId = /^G-[A-Z0-9]+$/.test(gaId);
     <meta name="theme-color" content="#fafcfb" />
     <meta name="color-scheme" content="light" />
     <link rel="canonical" href={canonical} />
-    {isHome ? languages.map(item => <link rel="alternate" hreflang={item.code} href={new URL(homePath(import.meta.env.BASE_URL, item), siteOrigin)} />) : <link rel="alternate" hreflang="zh-CN" href={canonical} />}
+    {isHome ? languages.map(item => <link rel="alternate" hreflang={item.code} href={new URL(homePath(import.meta.env.BASE_URL, item), siteOrigin)} />) : <link rel="alternate" hreflang={language.code} href={canonical} />}
     <link rel="alternate" hreflang="x-default" href={isHome ? baseUrl : canonical} />
     <script>
       import { homePath, preferredLanguage, preferenceKey } from '../i18n/languages';

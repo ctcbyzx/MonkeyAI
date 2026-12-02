@@ -72,6 +72,11 @@ const scenes = [
   .scene-copy { min-width: 0; }
   .scene-preview { margin: 0; min-width: 0; }
   .scene-illustration { display: block; width: auto; max-width: 100%; height: auto; max-height: 240px; margin-inline: auto; border-radius: 10px; }
+  @media (min-width: 1001px) {
+    :global(html[lang='en-US']) .workspace-scene { grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); }
+    :global(html[lang='en-US']) .scene-tags { gap: 8px; }
+    :global(html[lang='en-US']) .scene-tags li { padding-inline: 8px; }
+  }
   @media (max-width: 1000px) { .workspace-scene { gap: 28px; padding: 16px 20px; } }
   @media (max-width: 800px) {
     .scene-list { gap: 20px; margin-top: 32px; }.workspace-scene { grid-template-columns: minmax(0, 1fr); gap: 24px; }

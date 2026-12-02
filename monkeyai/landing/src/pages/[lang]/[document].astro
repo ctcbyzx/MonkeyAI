@@ -1,0 +1,17 @@
+---
+import ServiceAgreement from '../../components/legal/ServiceAgreement.astro';
+import PrivacyPolicy from '../../components/legal/PrivacyPolicy.astro';
+import TermsOfService from '../../components/legal/TermsOfService.astro';
+
+export function getStaticPaths() {
+  return [
+    { params: { lang: 'en', document: 'user-service' }, props: { Document: ServiceAgreement } },
+    { params: { lang: 'en', document: 'privacy-policy' }, props: { Document: PrivacyPolicy } },
+    { params: { lang: 'en', document: 'user-agreement' }, props: { Document: TermsOfService } },
+  ];
+}
+
+const { Document } = Astro.props;
+---
+
+<Document />

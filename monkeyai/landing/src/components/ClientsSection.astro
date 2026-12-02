@@ -1,6 +1,7 @@
 ---
 import { pageCopy } from '../i18n/page';
-const { t, copy } = pageCopy(Astro.params.lang);
+const { t, copy, isEnglish } = pageCopy(Astro.params.lang);
+import { demoServerURL } from '../i18n/landing-content';
 import hugeicons from '@iconify-json/hugeicons/icons.json';
 import downloads from '../../public/downloads.json';
 import { ClientPlatforms } from './ClientPlatformButton';
@@ -8,7 +9,7 @@ import SectionTitle from './SectionTitle.astro';
 import '../styles/clients.css';
 
 const clients = [
-  { deviceLabel: 'Web', label: 'Web', icon: 'internet', description: t("浏览器中打开"), href: 'https://demo.work.baizhi.cloud/' },
+  { deviceLabel: 'Web', label: isEnglish ? 'Web portal' : 'Web', icon: 'internet', description: t("浏览器中打开"), href: demoServerURL, hoverLabel: isEnglish ? 'Sign in / downloads' : t("打开") },
   { deviceLabel: 'Android', label: 'Android', icon: 'android', description: t("下载客户端"), href: downloads.android },
   { deviceLabel: 'iOS', label: 'iOS', icon: 'apple-01', description: t("下载客户端"), href: downloads.ios },
   { deviceLabel: 'Windows', label: 'Windows', icon: 'windows-new', description: t("x64 下载"), href: downloads.windows },
@@ -27,7 +28,7 @@ const clients = [
 <section class="studio-section studio-clients" id="clients" aria-labelledby="clients-title" tabindex="-1">
   <div class="studio-container">
     <div class="studio-section-heading">
-      <span class="studio-eyebrow"><i></i>{t("全平台支持")} <span>YOUR WORKSPACE, EVERYWHERE</span></span>
+      <span class="studio-eyebrow"><i></i>{!isEnglish && t("全平台支持")} <span>YOUR WORKSPACE, EVERYWHERE</span></span>
       <SectionTitle id="clients-title">{t("Web / 桌面 / 移动端，")}<span>{t("全平台支持")}</span></SectionTitle>
       <p>{t("不必为了协作更换设备。电脑、手机或浏览器，都能连接同一个团队。")}</p>
     </div>

@@ -20,7 +20,7 @@ export function ClientPlatformButton({ href, label, description, hoverLabel, ico
     <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" dangerouslySetInnerHTML={{ __html: iconBody }} />
     <span className="studio-client-labels" aria-hidden="true">
       <span className="studio-client-name">{label}</span>
-      <span className="studio-client-hover-label">{hoverLabel ?? (!href ? t("敬请期待") : label === "Web" ? t("打开") : t("下载"))}</span>
+      <span className="studio-client-hover-label">{hoverLabel ?? (!href ? t("敬请期待") : t("下载"))}</span>
     </span>
   </>
 

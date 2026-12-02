@@ -1,0 +1,67 @@
+import type { Locale } from './languages';
+
+const chineseDocs = 'https://work.docs.baizhi.cloud';
+const github = 'https://github.com/chaitin/MonkeyCode';
+const demoAdmin = 'https://admin.demo.work.baizhi.cloud/';
+const consult = 'https://baizhi.cloud/consult';
+
+export const demoServerURL = 'https://demo.work.baizhi.cloud/';
+
+export function landingLinks(locale: Locale) {
+  if (locale === 'en-US') {
+    return {
+      docs: null,
+      github,
+      gettingStarted: github,
+      demoAdmin: demoAdmin + '?lang=en-US',
+      consult: consult + '?lang=en-US&product=monkeyai',
+    };
+  }
+  return { docs: chineseDocs, github: github.toLowerCase(), gettingStarted: chineseDocs, demoAdmin, consult };
+}
+
+const englishFaqLinks = new Map([
+  ['team', github + '#enterprise-grade-controls-that-keep-teamwork-on-track'],
+  ['license', github + '/blob/main/LICENSE'],
+  ['sales', landingLinks('en-US').consult],
+  ['deployment', github + '#self-host-monkeyai'],
+  ['downloads', github + '#download-the-client'],
+]);
+
+export type FaqAnswerPart = string | { href: string; label: string };
+
+export function faqAnswerParts(answer: string, locale: Locale): FaqAnswerPart[] {
+  if (locale !== 'en-US') return [answer];
+
+  const parts: FaqAnswerPart[] = [];
+  let start = 0;
+  for (const match of answer.matchAll(/\[([^\]\n]+)\]\[([a-z-]+)\]/g)) {
+    const [reference, label, name] = match;
+    const href = englishFaqLinks.get(name);
+    if (!href) throw new Error('Unknown FAQ link: ' + name);
+    parts.push(answer.slice(start, match.index), { href, label });
+    start = match.index + reference.length;
+  }
+  parts.push(answer.slice(start));
+  return parts;
+}
+
+export function communityCopy(t: (source: string) => string, isEnglish: boolean) {
+  if (isEnglish) {
+    return {
+      buttonLabel: 'Join our Discord',
+      title: 'Discord',
+      image: 'discord-qr-preview.svg',
+      alt: 'Non-scannable Discord invite preview',
+      hint: 'Discord invite QR preview. The live invite is not available yet.',
+    };
+  }
+  const title = t('微信交流群');
+  return {
+    buttonLabel: title,
+    title,
+    image: 'wecom-community-qr.png',
+    alt: t('微信交流群二维码'),
+    hint: t('微信扫码，加入交流群'),
+  };
+}

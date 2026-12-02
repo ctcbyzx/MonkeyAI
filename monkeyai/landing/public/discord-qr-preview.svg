@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect x="1" y="1" width="198" height="198" rx="8" fill="#f0f1ff" stroke="#d5d8ff" stroke-width="2"/>
+  <g fill="none" stroke="#5865f2" stroke-width="7">
+    <path d="M25 29h32v32H25zM143 29h32v32h-32zM25 139h32v32H25z"/>
+  </g>
+  <g fill="#5865f2">
+    <path d="M34 38h14v14H34zM152 38h14v14h-14zM34 148h14v14H34zM77 29h14v14H77zM98 50h14v14H98zM25 73h22v14H25zM137 73h30v14h-30zM69 142h14v14H69zM93 156h26v15H93zM131 138h14v14h-14zM157 151h15v20h-15z"/>
+  </g>
+  <rect x="15" y="91" width="170" height="38" rx="5" fill="#313a9b"/>
+  <text x="100" y="116" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" font-weight="700" letter-spacing="1">QR PREVIEW</text>
+</svg>

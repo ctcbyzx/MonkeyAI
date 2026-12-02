@@ -1,6 +1,6 @@
 ---
 import { pageCopy } from '../i18n/page';
-const { t } = pageCopy(Astro.params.lang);
+const { t, links, isEnglish } = pageCopy(Astro.params.lang);
 import SectionTitle from './SectionTitle.astro';
 
 const rows = [
@@ -13,7 +13,7 @@ const rows = [
 
 <section class="studio-section studio-container" id="pricing" aria-labelledby="pricing-title">
   <div class="studio-section-heading">
-    <span class="studio-eyebrow"><i></i>{t("版本与价格")} <span>PLANS & PRICING</span></span>
+    <span class="studio-eyebrow"><i></i>{!isEnglish && t("版本与价格")} <span>PLANS & PRICING</span></span>
     <SectionTitle id="pricing-title">{t("选择适合团队的")}<span>{t("协作方案")}</span></SectionTitle>
     <p>{t("从免费版开始了解，按需选择付费方案。")}</p>
   </div>
@@ -26,11 +26,11 @@ const rows = [
           <th scope="col">{t("方案对比")}</th>
           <th scope="col" class="free-plan">
             <span class="plan-name">{t("免费版")}</span>
-            <span class="plan-price">¥0</span>
+            <span class="plan-price">{isEnglish ? '$0' : '¥0'}</span>
           </th>
           <th scope="col">
             <span class="plan-name">{t("付费版")}</span>
-            <a class="consult-button" href="https://baizhi.cloud/consult" target="_blank" rel="noopener noreferrer">{t("咨询购买")}<span class="sr-only">{t("（在新窗口打开）")}</span></a>
+            <a class="consult-button" href={links.consult} target="_blank" rel="noopener noreferrer">{t("咨询购买")}<span class="sr-only"> {t("（在新窗口打开）")}</span></a>
           </th>
         </tr>
       </thead>
