@@ -49,7 +49,7 @@ const legalBase = import.meta.env.BASE_URL + (isGlobal ? 'en/' : '');
     </div>
     <div class="footer-column">
       <h2>{t("关于我们")}</h2>
-      <a href="https://www.chaitin.cn/" target="_blank" rel="noopener noreferrer">{t("长亭科技")}</a>
+      <a href={isGlobal ? "https://www.chaitin.cn/en/" : "https://www.chaitin.cn/"} target="_blank" rel="noopener noreferrer">{t("长亭科技")}</a>
       <a href={legalBase + 'user-service/'}>{t("服务协议")}</a>
       <a href={legalBase + 'privacy-policy/'}>{t("隐私政策")}</a>
       <a href={legalBase + 'user-agreement/'}>{t("用户协议")}</a>
