@@ -4,6 +4,7 @@ const { t, isGlobal, links } = pageCopy(Astro.params.lang);
 import { communityCopy } from '../i18n/landing-content';
 import { pageLanguage, homePath } from '../i18n/languages';
 const community = communityCopy(t, isGlobal);
+const home = homePath(import.meta.env.BASE_URL, pageLanguage(Astro.params.lang));
 const legalBase = import.meta.env.BASE_URL + (isGlobal ? 'en/' : '');
 ---
 <footer class="site-footer">
@@ -34,7 +35,7 @@ const legalBase = import.meta.env.BASE_URL + (isGlobal ? 'en/' : '');
   <div class="container footer-grid">
     <div class="footer-intro-block">
       <div class="footer-brand-line">
-        <a class="brand brand-light" href={homePath(import.meta.env.BASE_URL, pageLanguage(Astro.params.lang))} aria-label={t("百智办公官网首页")}>
+        <a class="brand brand-light" href={home} aria-label={t("百智办公官网首页")}>
           <img src={`${import.meta.env.BASE_URL}monkeyai-logo.png`} width="34" height="34" alt="" />
           <span>{t("百智办公")}</span>
         </a>
@@ -44,6 +45,7 @@ const legalBase = import.meta.env.BASE_URL + (isGlobal ? 'en/' : '');
     <div class="footer-column">
       <h2>{t("资源")}</h2>
       {links.docs && <a href={links.docs} target="_blank" rel="noopener noreferrer">{t("产品文档")}</a>}
+      <a href={home + 'blog/'}>{t("博客")}</a>
       <a href={links.github} target="_blank" rel="noopener noreferrer">{t("GitHub 仓库")}</a>
       <a href="https://www.baizhi.cloud/" target="_blank" rel="noopener noreferrer">{t("长亭百智云")}</a>
     </div>

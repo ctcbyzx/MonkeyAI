@@ -1,6 +1,6 @@
 ---
 import { languages, homePath, pageLanguage } from '../i18n/languages';
-const { label, isHome } = Astro.props;
+const { label, isHome, translatedPath } = Astro.props;
 const current = pageLanguage(Astro.params.lang);
 ---
 <details class="language-menu" data-language-menu data-home={isHome ? 'true' : 'false'}>
@@ -11,7 +11,7 @@ const current = pageLanguage(Astro.params.lang);
     </svg>
     <bdi lang={current.code}>{current.label}</bdi>
   </summary>
-  <ul>{languages.map(language => <li><a href={homePath(import.meta.env.BASE_URL, language)} lang={language.code} hreflang={language.code} data-code={language.code} aria-current={language === current && isHome ? 'page' : undefined}><bdi>{language.label}</bdi>{language === current && <span aria-hidden="true">✓</span>}</a></li>)}</ul>
+  <ul>{languages.map(language => <li><a href={homePath(import.meta.env.BASE_URL, language) + (translatedPath ?? '')} lang={language.code} hreflang={language.code} data-code={language.code} aria-current={language === current && (isHome || translatedPath) ? 'page' : undefined}><bdi>{language.label}</bdi>{language === current && <span aria-hidden="true">✓</span>}</a></li>)}</ul>
 </details>
 <script>
   import { preferenceKey } from '../i18n/languages';
