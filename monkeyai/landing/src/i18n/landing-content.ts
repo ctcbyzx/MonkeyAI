@@ -14,13 +14,18 @@ export function isGlobalLocale(locale: Locale) {
 
 export function landingLinks(locale: Locale) {
   if (isGlobalLocale(locale)) {
+    const adminUrl = new URL(import.meta.env?.PUBLIC_REVIEW_ADMIN_URL || demoAdmin);
+    adminUrl.searchParams.set('lang', locale);
+    const consultUrl = new URL(import.meta.env?.PUBLIC_REVIEW_CONSULT_URL || consult);
+    consultUrl.searchParams.set('lang', 'en-US');
+    consultUrl.searchParams.set('product', 'monkeyai');
     return {
       docs: null,
       github: englishReadme,
       gettingStarted: englishReadme + '#self-host-monkeyai',
-      demoAdmin: demoAdmin + '?lang=' + locale,
+      demoAdmin: adminUrl.href,
       webPortal: demoServerURL + '?lang=' + locale,
-      consult: consult + '?lang=en-US&product=monkeyai',
+      consult: consultUrl.href,
     };
   }
   return { docs: chineseDocs, github: github.toLowerCase(), gettingStarted: chineseDocs, demoAdmin, webPortal: demoServerURL, consult };
