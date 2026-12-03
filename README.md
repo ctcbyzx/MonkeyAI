@@ -103,7 +103,7 @@ For source deployments, see the [Docker Compose configuration](./monkeyai/docker
 
 ### Explore the web admin console
 
-Open the [English admin demo](https://admin.demo.work.baizhi.cloud/?lang=en-US) in your browser and sign in with the credentials below to explore team resources, permissions, usage, and billing. To try the member app, use the [demo server address for the client](#try-the-app-as-a-team-member).
+Open the [admin demo](https://admin.demo.work.baizhi.cloud/?lang=en-US) in your browser and sign in with the credentials below to explore team resources, permissions, usage, and billing. To try the member app, use the [demo server address for the client](#try-the-app-as-a-team-member).
 
 | Item | Value |
 | --- | --- |
