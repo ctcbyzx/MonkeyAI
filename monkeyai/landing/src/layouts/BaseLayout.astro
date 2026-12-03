@@ -1,6 +1,6 @@
 ---
 import { pageCopy } from '../i18n/page';
-const { t } = pageCopy(Astro.params.lang);
+const { t, isGlobal } = pageCopy(Astro.params.lang);
 import '../styles/global.css';
 import '../styles/site.css';
 import '../styles/legal.css';
@@ -46,7 +46,7 @@ const hasValidGaId = /^G-[A-Z0-9]+$/.test(gaId);
 ---
 
 <!doctype html>
-<html lang={language.code} dir={language.code === 'ar' ? 'rtl' : 'ltr'} data-language-root={isHome && !language.path ? '' : undefined}>
+<html data-edition={isGlobal ? 'global' : undefined} lang={language.code} dir={language.code === 'ar' ? 'rtl' : 'ltr'} data-language-root={isHome && !language.path ? '' : undefined}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

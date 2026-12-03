@@ -4,12 +4,12 @@ import { PromotionBanner } from './PromotionBanner';
 import { pageCopy } from '../i18n/page';
 import '../styles/promotion.css';
 
-const { copy, isEnglish, links } = pageCopy(Astro.params.lang);
-const showEnglishPromotion = Astro.props.isHome && isEnglish && import.meta.env.PUBLIC_ENGLISH_PROMOTION_PREVIEW === '1';
+const { copy, isGlobal, links } = pageCopy(Astro.params.lang);
+const showGlobalPromotion = Astro.props.isHome && isGlobal && import.meta.env.PUBLIC_ENGLISH_PROMOTION_PREVIEW === '1';
 ---
 
 <div class="site-topbar" data-site-topbar>
-  {showEnglishPromotion && <PromotionBanner messages={copy('promotion')} previewConsultHref={links.consult} client:load />}
+  {showGlobalPromotion && <PromotionBanner messages={copy('globalPromotion')} previewConsultHref={links.consult} client:load />}
   <SiteHeader isHome={Astro.props.isHome} />
 </div>
 

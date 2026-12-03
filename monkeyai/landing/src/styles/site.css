@@ -174,6 +174,6 @@ body.site-theme .footer-bottom a:hover { color: var(--green); }
 }
 
 @media (max-width: 360px) {
-  html[lang='en-US'] .language-menu summary { width: 44px; }
-  html[lang='en-US'] .language-menu summary bdi { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  html[data-edition='global'] .language-menu summary { width: 44px; }
+  html[data-edition='global'] .language-menu summary bdi { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 }

@@ -28,7 +28,7 @@ body.site-theme .promotion-dialog .promotion-close { position: absolute; top: 16
 }
 @media (max-width: 640px) {
   .promotion-banner-inner { justify-content: space-between; gap: 12px; }
-  .promotion-banner-inner:lang(en) { width: calc(100% - 32px); }
+  html[data-edition='global'] .promotion-banner-inner { width: calc(100% - 32px); }
   .promotion-banner-label { display: none; }
   .promotion-banner-mobile-label { display: block; }
   .promotion-dialog { width: calc(100vw - 24px); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); padding: 28px 20px 24px; }
