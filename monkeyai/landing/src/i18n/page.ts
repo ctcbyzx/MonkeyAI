@@ -1,5 +1,5 @@
 import { pageLanguage } from './languages';
-import { landingLinks } from './landing-content';
+import { isGlobalLocale, landingLinks } from './landing-content';
 import { translator, type Messages } from './translate';
 import groups from './islands.json';
 
@@ -9,10 +9,10 @@ export function pageCopy(slug?: string) {
   const { code } = pageLanguage(slug);
   const messages = catalogs['./locales/' + code + '.json'];
   if (code !== 'zh-CN' && !messages) throw new Error('Missing landing locale: ' + code);
-  const isEnglish = code === 'en-US';
+  const isGlobal = isGlobalLocale(code);
   const t = translator(messages ?? null);
   function copy(...names: (keyof typeof groups)[]): Messages {
     return messages ? Object.fromEntries(names.flatMap(name => groups[name].map(key => [key, t(key)]))) : null;
   }
-  return { t, copy, isEnglish, links: landingLinks(code) };
+  return { t, copy, isGlobal, links: landingLinks(code) };
 }

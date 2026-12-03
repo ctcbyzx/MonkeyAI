@@ -1,6 +1,6 @@
 ---
 import { pageCopy } from '../i18n/page';
-const { t, copy, isEnglish, links } = pageCopy(Astro.params.lang);
+const { t, copy, isGlobal, links } = pageCopy(Astro.params.lang);
 import { communityCopy, faqAnswerParts } from '../i18n/landing-content';
 import { Icon } from 'astro-icon/components';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -24,11 +24,11 @@ import { homePath, pageLanguage } from '../i18n/languages';
 const language = pageLanguage(Astro.params.lang);
 const pageUrl = new URL(homePath(import.meta.env.BASE_URL, language), siteOrigin).href;
 const logoUrl = new URL(`${import.meta.env.BASE_URL}monkeyai-logo.png`, siteOrigin).href;
-const community = communityCopy(t, isEnglish);
+const community = communityCopy(t, isGlobal);
 const gettingStartedLink = { href: links.gettingStarted, label: t("查看产品文档") };
 const schema = [
   { '@context': 'https://schema.org', '@type': 'Organization', name: t("百智办公"), url: pageUrl, logo: logoUrl },
-  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: t("百智办公"), applicationCategory: 'BusinessApplication', operatingSystem: isEnglish ? 'macOS, Windows, Linux, iOS, Android' : 'Web, macOS, Windows, Linux, iOS, Android', description, url: pageUrl },
+  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: t("百智办公"), applicationCategory: 'BusinessApplication', operatingSystem: isGlobal ? 'macOS, Windows, Linux, iOS, Android' : 'Web, macOS, Windows, Linux, iOS, Android', description, url: pageUrl },
 ];
 const teamBenefits = [
   ['hugeicons:share-01', t("团队资源共享"), t("在团队内共享大模型、知识库、技能、专家、MCP 和规则等资源。")],
@@ -36,7 +36,7 @@ const teamBenefits = [
   ['hugeicons:security-check', t("权限控制与使用审计"), t("完整控制资源权限，记录并审计资源使用情况。")],
   ['hugeicons:chart-line', t("团队使用统计"), t("查看团队的资源使用情况和统计数据。")],
 ];
-const comparisonProducts = isEnglish
+const comparisonProducts = isGlobal
   ? ['Claude Cowork', 'Glean', 'Codex']
   : ['WorkBuddy', t("豆包工作"), 'Codex'];
 const comparisonRows = [
@@ -86,13 +86,13 @@ const faqItems = faqs.map(([question, answer], index) => ({
     <DeploymentSection />
 
     <section class="studio-section studio-container" id="solution" aria-labelledby="solution-title">
-      <div class="studio-section-heading"><span class="studio-eyebrow"><i></i>{!isEnglish && t("三大场景")} <span>WORK SCENARIOS</span></span><SectionTitle id="solution-title">{t("办公、编程、设计，")}<span>{t("让 AI 直接交付工作成果")}</span></SectionTitle><p>{t("办公、编程、设计，一个工作台覆盖多种工作模式。")}<br class="studio-mobile-break" />{isEnglish && ' '}{t("只要说出需求，AI 就会开始执行任务，并交付完整成果。")}</p></div>
+      <div class="studio-section-heading"><span class="studio-eyebrow"><i></i>{!isGlobal && t("三大场景")} <span>WORK SCENARIOS</span></span><SectionTitle id="solution-title">{t("办公、编程、设计，")}<span>{t("让 AI 直接交付工作成果")}</span></SectionTitle><p>{t("办公、编程、设计，一个工作台覆盖多种工作模式。")}<br class="studio-mobile-break" />{isGlobal && ' '}{t("只要说出需求，AI 就会开始执行任务，并交付完整成果。")}</p></div>
       <StudioWorkspace />
     </section>
 
     <section class="studio-section-band" id="why" aria-labelledby="advantages-title">
       <div class="studio-container">
-      <div class="studio-section-heading"><span class="studio-eyebrow"><i></i>{!isEnglish && t("四大优势")} <span>BUILT FOR TEAMS</span></span><SectionTitle id="advantages-title">{t("企业级管理，")}<span>{t("让团队协作有章可循")}</span></SectionTitle><p>{t("完善的企业管理面板，覆盖资源共享、计费管理、权限审计与使用统计。")}</p></div>
+      <div class="studio-section-heading"><span class="studio-eyebrow"><i></i>{!isGlobal && t("四大优势")} <span>BUILT FOR TEAMS</span></span><SectionTitle id="advantages-title">{t("企业级管理，")}<span>{t("让团队协作有章可循")}</span></SectionTitle><p>{t("完善的企业管理面板，覆盖资源共享、计费管理、权限审计与使用统计。")}</p></div>
       <div class="studio-capabilities" aria-label={t("为什么选择百智办公")}>{teamBenefits.map(([icon, heading, body]) => <article><Icon name={icon} size={23} aria-hidden="true" /><h3>{heading}</h3><p>{body}</p></article>)}</div>
       </div>
     </section>
@@ -102,15 +102,15 @@ const faqItems = faqs.map(([question, answer], index) => ({
     <section class="studio-section-band" id="capabilities" aria-labelledby="capability-title">
       <div class="studio-container">
         <div class="studio-section-heading">
-          <span class="studio-eyebrow"><i></i>{!isEnglish && t("产品对比")} <span>THE DIFFERENCE</span></span>
-          {isEnglish ? (
-            <SectionTitle id="capability-title">An enterprise-grade alternative<span> with an <span class="whitespace-nowrap">open-source</span> team server</span></SectionTitle>
+          <span class="studio-eyebrow"><i></i>{!isGlobal && t("产品对比")} <span>THE DIFFERENCE</span></span>
+          {isGlobal ? (
+            <SectionTitle id="capability-title">{t("企业级替代方案")}<span>{t("，配备开源团队服务器")}</span></SectionTitle>
           ) : (
             <SectionTitle id="capability-title">{t("WorkBuddy 的")}<span>{t("企业级开源平替")}</span></SectionTitle>
           )}
           <p>{t("从团队协作到部署方式，找到适合你的工作空间。")}</p>
         </div>
-        {isEnglish && <p class="studio-compare-scroll-hint">Scroll across to see all products.</p>}
+        {isGlobal && <p class="studio-compare-scroll-hint">{t("横向滑动查看全部产品。")}</p>}
         <div class="studio-comparison" role="region" aria-label={t("产品能力对比，可横向滚动")} tabindex="0">
           <table>
             <thead>
@@ -121,10 +121,10 @@ const faqItems = faqs.map(([question, answer], index) => ({
               </tr>
             </thead>
             <tbody>
-              {comparisonRows.map(([dimension, monkeyAI, codex, defaultCompetitors, englishCompetitors]) => (
+              {comparisonRows.map(([dimension, monkeyAI, codex, defaultCompetitors, globalCompetitors]) => (
                 <tr>
                   <th scope="row">{dimension}</th>
-                  {[monkeyAI, ...(isEnglish ? englishCompetitors : defaultCompetitors), codex].map((supported, index) => (
+                  {[monkeyAI, ...(isGlobal ? globalCompetitors : defaultCompetitors), codex].map((supported, index) => (
                     <td class:list={[index === 0 && 'studio-highlight', !supported && 'studio-unsupported']}>
                       <span class="sr-only">{supported ? t("支持") : t("不支持")}</span>
                       <Icon name={supported ? 'hugeicons:tick-02' : 'hugeicons:cancel-01'} size={17} aria-hidden="true" />
@@ -142,7 +142,7 @@ const faqItems = faqs.map(([question, answer], index) => ({
 
     <section class="studio-section-band" id="faq" aria-labelledby="faq-title">
       <div class="studio-container studio-faq">
-      <div class="studio-section-heading"><span class="studio-eyebrow"><i></i>{!isEnglish && t("常见问题")} <span>FAQ</span></span><SectionTitle id="faq-title">{t("你可能还想了解")}</SectionTitle><p>{t("关于产品、部署和 AI 协作。")}</p><a class="studio-resource-link studio-text-action" href={gettingStartedLink.href} target="_blank" rel="noopener noreferrer"><span>{gettingStartedLink.label}</span><Icon name="hugeicons:arrow-up-right-01" size={20} aria-hidden="true" /></a></div>
+      <div class="studio-section-heading"><span class="studio-eyebrow"><i></i>{!isGlobal && t("常见问题")} <span>FAQ</span></span><SectionTitle id="faq-title">{t("你可能还想了解")}</SectionTitle><p>{t("关于产品、部署和 AI 协作。")}</p><a class="studio-resource-link studio-text-action" href={gettingStartedLink.href} target="_blank" rel="noopener noreferrer"><span>{gettingStartedLink.label}</span><Icon name="hugeicons:arrow-up-right-01" size={20} aria-hidden="true" /></a></div>
       <FaqAccordion client:visible items={faqItems} />
       </div>
     </section>

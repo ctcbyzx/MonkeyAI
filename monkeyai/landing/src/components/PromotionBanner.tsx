@@ -4,13 +4,12 @@ import { Dialog } from "radix-ui"
 import { Button, ButtonLink } from "@/components/ui/button"
 import { promotion } from "@/lib/promotion"
 
-const previewCoupon = "US$200 coupon for compute services"
-
 export function PromotionBanner({ messages, previewConsultHref }: { messages: Messages; previewConsultHref?: string }) {
   const t = translator(messages)
   const isPreview = Boolean(previewConsultHref)
-  const label = isPreview ? "Exclusively for businesses" : t(promotion.label)
-  const banner = isPreview ? previewCoupon : t(promotion.banner)
+  const [beforeCloud, afterCloud] = isPreview ? t("此券由 {cloud} 发放，满 US$400 减 US$200。").split("{cloud}") : []
+  const label = isPreview ? t("企业专属优惠") : t(promotion.label)
+  const banner = isPreview ? t("价值 US$200 的算力优惠券") : t(promotion.banner)
   const details = t("查看详情")
   return (
     <Dialog.Root>
@@ -26,12 +25,12 @@ export function PromotionBanner({ messages, previewConsultHref }: { messages: Me
       <Dialog.Portal>
         <Dialog.Overlay className="promotion-overlay" />
         <Dialog.Content className="promotion-dialog">
-          <Dialog.Title className="promotion-title">{isPreview ? previewCoupon : t(promotion.title)}</Dialog.Title>
+          <Dialog.Title className="promotion-title">{isPreview ? banner : t(promotion.title)}</Dialog.Title>
           <Dialog.Description className="promotion-description">
             {isPreview ? (
-              <>This offer is exclusively for businesses. Contact sales to learn about eligibility and how to claim the coupon.
+              <>{t("此优惠仅供企业。请联系销售了解领取条件及方式。")}
                 <small className="promotion-note">
-                  The coupon is issued by <a href={promotion.cloud.href} target="_blank" rel="noopener noreferrer">Baizhi Cloud</a> and gives you US$200 off a purchase of US$400 or more.
+                  {beforeCloud}<a href={promotion.cloud.href} target="_blank" rel="noopener noreferrer">{t("百智云")}</a>{afterCloud}
                 </small>
               </>
             ) : (
@@ -48,7 +47,7 @@ export function PromotionBanner({ messages, previewConsultHref }: { messages: Me
           <div className="promotion-actions">
             <Dialog.Close asChild>
               <ButtonLink href={previewConsultHref ?? promotion.link.href} target="_blank" rel="noopener noreferrer">
-                {isPreview ? "Contact sales" : t(promotion.link.label)}<ArrowUpRight aria-hidden="true" />
+                {isPreview ? t("咨询购买") : t(promotion.link.label)}<ArrowUpRight aria-hidden="true" />
               </ButtonLink>
             </Dialog.Close>
           </div>

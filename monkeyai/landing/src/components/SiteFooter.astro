@@ -1,10 +1,10 @@
 ---
 import { pageCopy } from '../i18n/page';
-const { t, isEnglish, links } = pageCopy(Astro.params.lang);
+const { t, isGlobal, links } = pageCopy(Astro.params.lang);
 import { communityCopy } from '../i18n/landing-content';
 import { pageLanguage, homePath } from '../i18n/languages';
-const community = communityCopy(t, isEnglish);
-const legalBase = import.meta.env.BASE_URL + (isEnglish ? 'en/' : '');
+const community = communityCopy(t, isGlobal);
+const legalBase = import.meta.env.BASE_URL + (isGlobal ? 'en/' : '');
 ---
 <footer class="site-footer">
   <div class="footer-light-curtain" aria-hidden="true">
@@ -57,8 +57,8 @@ const legalBase = import.meta.env.BASE_URL + (isEnglish ? 'en/' : '');
     <div class="footer-community">
       <h2>{community.title}</h2>
       <div class="community-qr-list">
-        <figure class:list={['community-qr', isEnglish && 'community-qr-discord']}>
-          <img src={import.meta.env.BASE_URL + community.image} width={isEnglish ? 96 : 396} height={isEnglish ? 96 : 396} alt={community.alt} loading="lazy" />
+        <figure class:list={['community-qr', isGlobal && 'community-qr-discord']}>
+          <img src={import.meta.env.BASE_URL + community.image} width={isGlobal ? 96 : 396} height={isGlobal ? 96 : 396} alt={community.alt} loading="lazy" />
           {community.inviteUrl && <figcaption class="footer-qr-note"><a href={community.inviteUrl} target="_blank" rel="noopener noreferrer">{community.buttonLabel}</a></figcaption>}
         </figure>
       </div>

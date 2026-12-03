@@ -7,17 +7,22 @@ const consult = 'https://baizhi.cloud/consult';
 
 export const demoServerURL = 'https://demo.work.baizhi.cloud/';
 
+export function isGlobalLocale(locale: Locale) {
+  return locale !== 'zh-CN' && locale !== 'zh-TW';
+}
+
 export function landingLinks(locale: Locale) {
-  if (locale === 'en-US') {
+  if (isGlobalLocale(locale)) {
     return {
       docs: null,
       github,
       gettingStarted: github,
-      demoAdmin: demoAdmin + '?lang=en-US',
+      demoAdmin: demoAdmin + '?lang=' + locale,
+      webPortal: demoServerURL + '?lang=' + locale,
       consult: consult + '?lang=en-US&product=monkeyai',
     };
   }
-  return { docs: chineseDocs, github: github.toLowerCase(), gettingStarted: chineseDocs, demoAdmin, consult };
+  return { docs: chineseDocs, github: github.toLowerCase(), gettingStarted: chineseDocs, demoAdmin, webPortal: demoServerURL, consult };
 }
 
 const englishFaqLinks = new Map([
@@ -31,7 +36,7 @@ const englishFaqLinks = new Map([
 export type FaqAnswerPart = string | { href: string; label: string };
 
 export function faqAnswerParts(answer: string, locale: Locale): FaqAnswerPart[] {
-  if (locale !== 'en-US') return [answer];
+  if (!isGlobalLocale(locale)) return [answer];
 
   const parts: FaqAnswerPart[] = [];
   let start = 0;
@@ -46,15 +51,15 @@ export function faqAnswerParts(answer: string, locale: Locale): FaqAnswerPart[] 
   return parts;
 }
 
-export function communityCopy(t: (source: string) => string, isEnglish: boolean) {
-  if (isEnglish) {
+export function communityCopy(t: (source: string) => string, isGlobal: boolean) {
+  if (isGlobal) {
     return {
-      buttonLabel: 'Join our Discord',
+      buttonLabel: t('加入我们的 Discord'),
       title: 'Discord',
-      inviteUrl: 'https://discord.gg/uxtzhxczH',
-      image: 'discord-qr-preview.svg',
-      alt: 'Non-scannable Discord invite preview',
-      hint: 'Discord QR code preview.',
+      inviteUrl: 'https://discord.gg/NXdmKKAhSa',
+      image: 'discord-invite.png',
+      alt: t('Discord 服务器邀请二维码'),
+      hint: t('扫码加入 Discord。'),
     };
   }
   const title = t('微信交流群');
