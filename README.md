@@ -136,7 +136,7 @@ Start with the free plan. Choose the option that fits your team size and gives y
 | --- | --- | --- |
 | Price | $0 | [Contact sales](https://baizhi.cloud/consult?lang=en-US&product=monkeyai) |
 | Team seats | Up to 10 | [Contact sales about seats](https://baizhi.cloud/consult?lang=en-US&product=monkeyai) |
-| Cloud desktops | Not included | Available |
+| Cloud computers | Not included | Available |
 | Technical support | Not included | Included |
 | Built-in content | Basic | Expanded |
 
