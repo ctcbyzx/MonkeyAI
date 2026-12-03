@@ -10,8 +10,7 @@ export function pageCopy(slug?: string) {
   const messages = catalogs['./locales/' + code + '.json'];
   if (code !== 'zh-CN' && !messages) throw new Error('Missing landing locale: ' + code);
   const isEnglish = code === 'en-US';
-  const translate = translator(messages ?? null);
-  const t = (source: string) => isEnglish && source === '百智办公' ? 'MonkeyAI' : translate(source);
+  const t = translator(messages ?? null);
   function copy(...names: (keyof typeof groups)[]): Messages {
     return messages ? Object.fromEntries(names.flatMap(name => groups[name].map(key => [key, t(key)]))) : null;
   }
