@@ -2,7 +2,7 @@ import type { Locale } from './languages';
 
 const chineseDocs = 'https://work.docs.baizhi.cloud';
 const github = 'https://github.com/chaitin/MonkeyCode';
-const englishReadme = import.meta.env?.PUBLIC_REVIEW_README_URL || 'https://github.com/ctcbyzx/MonkeyAI/blob/docs/monkeyai-english-readme/README.md';
+const englishReadme = import.meta.env?.PUBLIC_REVIEW_README_URL || 'https://github.com/ctcbyzx/MonkeyAI-EN/blob/docs/monkeyai-english-readme/README.md';
 const demoAdmin = 'https://admin.demo.work.baizhi.cloud/';
 const consult = 'https://baizhi.cloud/consult';
 

@@ -7,7 +7,7 @@ import { communityCopy, demoServerURL, faqAnswerParts, landingLinks } from '../s
 test('English routes onboarding and demos without exposing generic Chinese docs', () => {
   const links = landingLinks('en-US');
   assert.equal(links.docs, null);
-  assert.equal(links.github, 'https://github.com/ctcbyzx/MonkeyAI/blob/docs/monkeyai-english-readme/README.md');
+  assert.equal(links.github, 'https://github.com/ctcbyzx/MonkeyAI-EN/blob/docs/monkeyai-english-readme/README.md');
   assert.equal(links.gettingStarted, links.github + '#self-host-monkeyai');
   assert.equal(links.consult, 'https://baizhi.cloud/consult?lang=en-US&product=monkeyai');
   assert.equal(links.demoAdmin, 'https://admin.demo.work.baizhi.cloud/?lang=en-US');
