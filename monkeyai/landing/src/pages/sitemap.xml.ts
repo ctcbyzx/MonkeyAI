@@ -1,9 +1,12 @@
 import type { APIRoute } from 'astro';
 
 import { languages } from '../i18n/languages';
+import { blogRoutes } from '../lib/blog';
+
 const legalPaths = ['user-service/', 'privacy-policy/', 'user-agreement/'];
 const paths = [
   ...languages.map(item => item.path ? item.path + '/' : ''),
+  ...languages.flatMap(({ path }) => blogRoutes.map(route => (path ? path + '/' : '') + route)),
   ...legalPaths,
   ...legalPaths.map(path => 'en/' + path),
 ];

@@ -10,7 +10,7 @@ const showGlobalPromotion = Astro.props.isHome && isGlobal && import.meta.env.PU
 
 <div class="site-topbar" data-site-topbar>
   {showGlobalPromotion && <PromotionBanner messages={copy('globalPromotion')} previewConsultHref={links.consult} client:load />}
-  <SiteHeader isHome={Astro.props.isHome} />
+  <SiteHeader isHome={Astro.props.isHome} translatedPath={Astro.props.translatedPath} />
 </div>
 
 <script>

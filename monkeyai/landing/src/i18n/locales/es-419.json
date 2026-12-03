@@ -248,5 +248,17 @@
   "此券由 {cloud} 发放，满 US$400 减 US$200。": "{cloud} emite el cupón. Obtienes US$200 de descuento en compras de US$400 o más.",
   "轻量部署规格：{spec}。": "Para una instalación ligera, puedes empezar con {spec}.",
   "Discord 服务器邀请二维码": "Código QR de invitación al servidor de Discord",
-  "扫码加入 Discord。": "Escanea el código para unirte a nuestro Discord."
+  "扫码加入 Discord。": "Escanea el código para unirte a nuestro Discord.",
+  "定制品牌": "Personalización de marca",
+  "Agent 托管平台": "Plataforma de alojamiento de agentes de IA",
+  "产物自动发布": "Publicación automática de entregables",
+  "AI 资源": "Recursos de IA",
+  "基础资源": "Recursos básicos",
+  "更丰富的资源": "Mayor variedad de recursos",
+  "包括技能、MCP、专家、规则、知识库等。": "Incluyen habilidades, conectores MCP, expertos, reglas y bases de conocimiento, entre otros.",
+  "AI 资源说明": "Acerca de los recursos de IA",
+  "博客": "Blog",
+  "团队使用 AI 的实战经验与产品比较。": "Guías prácticas y comparaciones de productos para equipos que trabajan con IA.",
+  "返回博客列表": "Volver al blog",
+  "正文为简体中文": "Artículo en chino simplificado"
 }
